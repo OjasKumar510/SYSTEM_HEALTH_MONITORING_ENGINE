@@ -1,0 +1,14 @@
+1. Memory Exhaustion & Out-Of-Memory (OOM) Kills
+Guest RAM & Swap Exhaustion: When processes allocate more memory than available RAM plus swap, the Linux kernel OOM killer terminates heavy processes—or the guest stalls completely while thrashing swap.
+*lesser free percent of memory
+*increased disk i/o
+*lesser free percent in backing store
+can lead to chances towards memory exhaustion
+
+2. Storage & Disk I/O Failures
+Disk Space Exhaustion (100% Full): Filling the root or log partition can crash critical daemons, databases, or the guest OS itself when writes fail.
+*increased used amount and current usage percent as well as number of write bytes with write counts can indicate the chances of space exhaustion
+
+3. CPU, Scheduling & Resource Contention
+* queue contention : number of tasks increase more than number of cores increasing load per core and hence increasing the cpu overhead in terms of context switches
+*I/O contention: number of disk I/Os increases leading to increased hardware interrupts indicating the increase cache misses 
