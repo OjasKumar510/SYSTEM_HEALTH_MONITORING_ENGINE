@@ -1,0 +1,2 @@
+DETERMINING THE EXACT MOUNTPOINT IN CASE OF DISK SPACE EXHAUSTION 
+1)INITIAL ASSUMPTION: mountpoints' cumulative usage was passed through the model instead of individual hence a random probablity based selection.
