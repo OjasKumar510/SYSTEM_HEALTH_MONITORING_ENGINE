@@ -1,2 +1,23 @@
 DETERMINING THE EXACT MOUNTPOINT IN CASE OF DISK SPACE EXHAUSTION 
 1)INITIAL ASSUMPTION: mountpoints' cumulative usage was passed through the model instead of individual hence a random probablity based selection.
+2)Analyzed final_training_testing_dataset.csv:L590-598
+
+Your intuition about detecting a **sudden surge in disk reads** (e.g., thrashing/swapping from RAM pressure or heavy disk I/O) is spot-on—that is exactly the kind of signal you want flagged.
+
+The catch is just **how `disk_read_bytes` is recorded** in [final_training_testing_dataset.csv](file:///Users/omdeshmukh/Desktop/VS-CODE/personal%20project/final_training_testing_dataset.csv) (looking at rows 588–596, it's a **cumulative counter since boot**):
+
+- Row 588: `2,662,628,352`
+- Row 589 (`idle_percent = 97.1`): `2,664,508,416` *(+1.88 MB)*
+- Row 590: `2,694,008,832` *(+29.5 MB)*
+- Row 596: `2,905,502,720`
+
+Because it's a running total across the whole uptime (and your CSV also mixes sessions from two different machines—one around `1.71e12` bytes at the top and one around `2.9e9` at the bottom):
+
+1. **Slow normal uptime drift can cross the training `max`:** Even light, normal reads over a longer runtime eventually push the cumulative total past the training maximum.
+2. **A sudden spike can look tiny inside a huge cumulative range:** If `MinMaxScaler` spans `2.6 GB` to `1.71 TB`, a sudden burst of `+500 MB` in one step only moves the scaled value by `~0.0006` (`0.06%`), which is hard for MSE to notice.
+
+If you convert cumulative counters (`disk_read_bytes`, `disk_write_bytes`, `disk_read_count`, `disk_write_count`, `context_switches`, `hardware_interrupts`, `software_interrupts`) to **per-step rates** with `.diff()` before scaling, then:
+- **Normal runtime** stays in a tight, stationary range regardless of how long the system has been booted.
+- **A sudden disk-read spike** becomes a huge jump relative to normal per-interval reads and gets flagged immediately.
+
+*(For your current dataset and setup as a prototype, `MinMaxScaler(-1, 1)` still works fine—this `.diff()` step is just what makes counter features generalize cleanly across longer runtimes and reboots.)*
