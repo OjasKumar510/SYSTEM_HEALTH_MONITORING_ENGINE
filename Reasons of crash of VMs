@@ -12,3 +12,4 @@ Disk Space Exhaustion (100% Full): Filling the root or log partition can crash c
 3. CPU, Scheduling & Resource Contention
 * queue contention : number of tasks increase more than number of cores increasing load per core and hence increasing the cpu overhead in terms of context switches
 *I/O contention: number of disk I/Os increases leading to increased hardware interrupts indicating the increase cache misses 
+*lock contention: number of threads waiting to acquire the same lock increases beyond the observable limit,increase in processes waiting for the same shared resource can be an alarm to it.
