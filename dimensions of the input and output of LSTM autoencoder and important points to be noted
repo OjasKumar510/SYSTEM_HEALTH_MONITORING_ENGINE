@@ -1,0 +1,10 @@
+here 
+input size:
+batch_size*10*22
+output size:
+batch_size*10*22
+
+hence the window size is 10 when fed to the model
+
+so points:
+1. always feed the input as the dimensions of the model
