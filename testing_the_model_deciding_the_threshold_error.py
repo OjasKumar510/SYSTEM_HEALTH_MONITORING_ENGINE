@@ -25,7 +25,7 @@ def make_window(x_test, seq_len):
     return np.array(final_x_test)
 final_x_test=make_window(x_test,seq_len)
 model = keras.models.load_model(model_path)
-x_test_predict = model.predict(final_x_test, batch_size=seq_len)
+x_test_predict = model.predict(final_x_test)
 
 error_list=[]
 def calc_mse(x_test_1,x_test_2,error_list):
