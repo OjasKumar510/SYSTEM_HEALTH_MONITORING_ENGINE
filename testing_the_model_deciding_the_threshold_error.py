@@ -5,9 +5,9 @@ import keras
 from keras import layers
 from sklearn.preprocessing import MinMaxScaler
 scaler = MinMaxScaler(feature_range=(-1, 1))
-#base_dir = os.path.dirname(os.path.abspath(__file__))
-test_path ="//Users//omdeshmukh//Desktop//VS-CODE//personal project//final_training_testing_dataset.csv"
-model_path ="//Users//omdeshmukh//Desktop//VS-CODE//personal project//LSTM_AUTOENCODER.keras"
+base_dir = os.path.dirname(os.path.abspath(__file__))
+test_path = os.path.join(base_dir, "final test dataset.csv")
+model_path = os.path.join(base_dir, "personal project", "LSTM_AUTOENCODER.keras")
 #/Users/omdeshmukh/Desktop/VS-CODE/personal project/LSTM_AUTOENCODER.py
 #scaler = StandardScaler()
 
@@ -25,7 +25,7 @@ def make_window(x_test, seq_len):
     return np.array(final_x_test)
 final_x_test=make_window(x_test,seq_len)
 model = keras.models.load_model(model_path)
-x_test_predict=model.predict(x_test,seq_len)
+x_test_predict = model.predict(final_x_test, batch_size=seq_len)
 
 error_list=[]
 def calc_mse(x_test_1,x_test_2,error_list):
@@ -47,7 +47,9 @@ i=len(error_list)-1
 val=0
 while(count>0):
     val=error_list[i]
-    i=i+1
+    i=i-1
     count-=1
-with open('threshold_value','w') as fl:
-    fl.write(val)
+output_path = os.path.join(base_dir, 'threshold_value')
+with open(output_path,'w') as fl:
+    fl.write(str(val))
+print(f"Saved threshold value {val} to {output_path}")
